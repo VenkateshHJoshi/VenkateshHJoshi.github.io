@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VJ // SYS | Applied AI & Data Science</title>
+    <meta name="description"
+        content="Portfolio of Venkatesh Joshi, Data Scientist focusing on intelligent, data-driven systems.">
+
+    <!-- Fonts: Outfit (Headings), Syncopate (Accents/Labels), Inter (Body), JetBrains Mono (Tech/System) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;700;800&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Core Styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- GSAP for core animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+</head>
+
+<body class="loading">
+    <!-- System Pre-Loader (Full Screen Overlay) -->
+    <div id="system-preloader">
+        <div class="preloader-terminal font-jet">
+            <div id="preloader-logs"></div>
+            <div id="preloader-progress-bar" class="progress-bar-container">
+                <span id="progress-text">[░░░░░░░░░░] 0%</span>
+            </div>
+            <div id="preloader-access-msg" class="access-msg accent-color"></div>
+        </div>
+    </div>
+
+    <!-- Ambient Background Layer (Negative Z-Depth) -->
+    <div id="ambient-layer" class="ambient-layer">
+        <canvas id="particle-canvas" class="particle-canvas"></canvas>
+        <div class="glow-field"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="global-nav">
+        <div class="nav-brand font-syncopate">VJ // SYS</div>
+
+        <!-- Mobile Toggle -->
+        <button class="mobile-menu-toggle" aria-label="Toggle navigation">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+
+        <ul class="nav-links font-jet">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#experience">EXPERIENCE</a></li>
+            <li><a href="#projects">PROJECTS</a></li>
+            <li><a href="#blogs">BLOGS</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Interface -->
+    <main class="system-interface">
+
+        <!-- Global Persistent Background Canvas -->
+        <div id="global-network-wrapper">
+            <canvas id="global-network-canvas"></canvas>
+        </div>
+
+        <!-- 1. Home Section: High visual intensity, cinematic start -->
+        <section id="home" class="panel-section cinematic-panel">
+
+            <div class="hero-grid-layout">
+                <!-- Left Column: Content -->
+                <div class="hero-content-col golden-ratio-container">
+                    <div class="hero-content">
+                        <p class="font-jet accent-color slide-up-element">// PROFILE INITIATED</p>
+                        <h1 class="font-outfit hero-title split-text">VENKATESH<br>JOSHI</h1>
+                        <h2 class="font-syncopate sub-title slide-up-element">DATA SCIENTIST</h2>
+                        <p class="font-inter body-text intro-text slide-up-element">
+                            Building intelligent, data-driven systems. Translating structural chaos into mathematical
+                            precision and <span class="accent-color">actionable insight</span>.
+                        </p>
+                        <div class="hero-ctas slide-up-element">
+                            <a href="#projects" class="btn btn-primary font-jet">View My Work</a>
+                            <a href="#contact" class="btn btn-outline font-jet">Get in Touch</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Terminal -->
+                <div class="hero-terminal-col slide-up-element">
+                    <div class="live-feed-terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot close"></span>
+                                <span class="dot minimize"></span>
+                                <span class="dot maximize"></span>
+                            </div>
+                            <div class="terminal-title font-jet">vj_sys@neural_net:~</div>
+                        </div>
+                        <div class="terminal-body font-jet" id="live-feed-body">
+                            <!-- JS injects code here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Section: Dense info, flat reading plane, 3D interactive focal card -->
+        <section id="about" class="panel-section dense-info-panel">
+            <div class="golden-ratio-container about-grid">
+                <div class="about-text-content">
+                    <h3 class="font-syncopate section-identifier slide-up-element">// IDENTITY_MATRIX</h3>
+                    <div class="identity-connector slide-up-element">
+                        <h2 class="font-outfit section-heading">SYSTEM_OPERATOR</h2>
+                        <div class="connector-line"></div>
+                    </div>
+                    <p class="font-inter body-text flat-text slide-up-element">
+                        A focused <strong>applied AI professional</strong> and <strong>Data Scientist</strong>. I
+                        engineer solutions spanning exploratory
+                        data analysis, predictive modeling, and <strong>scalable architecture</strong>. My work bridges
+                        the gap between
+                        raw data metrics and tangible business realities.
+                    </p>
+                    <p class="font-inter body-text flat-text slide-up-element">
+                        Every system I build is designed for accuracy, impact, and continuous learning.
+                    </p>
+
+                    <div class="skills-container slide-up-element">
+                        <div class="skills-orbit">
+                            <!-- Orbiting Labels -->
+                            <span class="skill-label premium-label font-jet">Python</span>
+                            <span class="skill-label premium-label font-jet">SQL</span>
+                            <span class="skill-label premium-label font-jet">PyTorch</span>
+                            <span class="skill-label premium-label font-jet">Scikit-learn</span>
+                            <span class="skill-label premium-label font-jet">Docker</span>
+                            <span class="skill-label premium-label font-jet">NLP</span>
+                            <span class="skill-label standard-label font-jet">EDA</span>
+                            <span class="skill-label standard-label font-jet">Feature Eng.</span>
+                            <span class="skill-label standard-label font-jet">Stat Analysis</span>
+                            <span class="skill-label standard-label font-jet">Model Eval</span>
+                            <span class="skill-label standard-label font-jet">NumPy/Pandas</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 3D Focal Card -->
+                <div class="about-visual-content">
+                    <div class="focal-card focal-interactive hero-image-wrapper">
+                        <img src="assets/my_image/Venkatesh.jpg" alt="Venkatesh Joshi - System Operator"
+                            class="focal-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Experience Section: System terminal panels -->
+        <section id="experience" class="panel-section dense-info-panel">
+            <div class="golden-ratio-container">
+                <h3 class="font-syncopate section-identifier">// OPERATIONAL_HISTORY</h3>
+                <h2 class="font-outfit section-heading">PRODUCTION_LOGS</h2>
+
+                <div class="terminal-panel flat-text mb-4">
+                    <div class="terminal-header">
+                        <span class="font-jet accent-color">ACTIVE_ROLE</span>
+                    </div>
+                    <div class="terminal-body">
+                        <h4 class="font-outfit text-white">Data Science Intern // AI Variant</h4>
+                        <p class="font-jet text-muted text-sm mb-4">Oct 2025 – Jan 2026 // Bengaluru (On-site)</p>
+                        <ul class="font-inter body-text terminal-list">
+                            <li>> Built and evaluated end-to-end machine learning solutions for real-world healthcare
+                                and marketing problem statements.</li>
+                            <li>> Developed a Liver Disease Suspect Detection model using clinical datasets with
+                                rigorous data cleaning, exploratory data analysis, and feature engineering.</li>
+                            <li>> Designed a Customer Churn Prediction model by analyzing customer behavior and
+                                engagement data to identify churn patterns and risk signals.</li>
+                            <li>> Performed in-depth EDA and data visualization to extract actionable insights and
+                                communicate findings clearly to stakeholders.</li>
+                            <li>> Gained hands-on experience with Python, Pandas, NumPy, scikit-learn, and full machine
+                                learning workflows including model evaluation and interpretation.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="terminal-panel flat-text">
+                    <div class="terminal-header">
+                        <span class="font-jet text-muted">PREVIOUS_ROLE</span>
+                    </div>
+                    <div class="terminal-body">
+                        <h4 class="font-outfit text-muted">Software Engineer QA Intern // Versa Networks Pvt. Ltd.</h4>
+                        <p class="font-jet text-muted text-sm mb-4">Sep 2024 – Mar 2025 // Bengaluru (On-site)</p>
+                        <ul class="font-inter body-text terminal-list text-muted">
+                            <li>> Worked on ensuring the quality, accuracy, and reliability of enterprise-grade network
+                                security systems.</li>
+                            <li>> Tested URL Filtering and Application Identification modules to validate correctness,
+                                stability, and production readiness.</li>
+                            <li>> Developed Python-based validation scripts to verify URL categorization and rule
+                                behavior across multiple scenarios.</li>
+                            <li>> Identified and resolved functional and edge-case defects through systematic testing
+                                and debugging.</li>
+                            <li>> Collaborated closely with engineering teams to verify fixes, improve system
+                                robustness, and support reliable production releases.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Projects Section: 8 Interactive depth cards -->
+        <section id="projects" class="panel-section cinematic-panel">
+            <div class="golden-ratio-container full-width">
+                <h3 class="font-syncopate section-identifier">// BUILD_REGISTRY</h3>
+                <h2 class="font-outfit section-heading">DEPLOYED_SYSTEMS</h2>
+
+                <div class="projects-grid">
+                    <!-- 1. AI Data Analyst -->
+                    <div class="project-card interactive-card">
+                        <div class="project-status font-jet text-xs">STATUS: ONLINE <div class="status-dot"></div>
+                        </div>
+                        <h4 class="font-outfit">AI Data Analyst Platform</h4>
+                        <p class="font-inter text-sm mb-4">Self-correcting agentic data analysis system leveraging
+                            statistical reasoning and automated insight generation.</p>
+                        <div class="project-tags">
+                            <span class="font-jet text-xs">[Python]</span>
+                            <span class="font-jet text-xs">[LLMs]</span>
+                            <span class="font-jet text-xs">[LangChain]</span>
+                            <span class="font-jet text-xs">[Docker]</span>
+                            <span class="font-jet text-xs">[EDA]</span>
+                            <span class="font-jet text-xs">[Feat. Eng.]</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/VenkateshHJoshi/ai_data_analyst" target="_blank"
+                                rel="noopener noreferrer" class="project-link font-jet text-xs">[SOURCE_CODE]</a>
+                        </div>
+                    </div>
+
+                    <!-- 2. A2A Code Modernizer -->
+                    <div class="project-card interactive-card">
+                        <div class="project-status font-jet text-xs">SYS.VER.2.1 <div class="status-dot"></div>
+                        </div>
+                        <h4 class="font-outfit">A2A Code Modernizer</h4>
+                        <p class="font-inter text-sm mb-4">Automated architecture-to-architecture code transformation
+                            system via AST parsing and static analysis.</p>
+                        <div class="project-tags">
+                            <span class="font-jet text-xs">[Python]</span>
+                            <span class="font-jet text-xs">[AST Parsing]</span>
+                            <span class="font-jet text-xs">[LLMs]</span>
+                            <span class="font-jet text-xs">[Refactoring]</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/VenkateshHJoshi/a2a_code_modernizer" target="_blank"
+                                rel="noopener noreferrer" class="project-link font-jet text-xs">[SOURCE_CODE]</a>
+                        </div>
+                    </div>
+
+                    <!-- 3. Airline Customer Satisfaction -->
+                    <div class="project-card interactive-card">
+                        <div class="project-status font-jet text-xs">MODEL: DEPLOYED <div class="status-dot"></div>
+                        </div>
+                        <h4 class="font-outfit">Airline Customer Satisfaction</h4>
+                        <p class="font-inter text-sm mb-4">Predictive analytics system built on structured datasets
+                            using supervised learning and rigorous model evaluation.</p>
+                        <div class="project-tags">
+                            <span class="font-jet text-xs">[Python]</span>
+                            <span class="font-jet text-xs">[Pandas]</span>
+                            <span class="font-jet text-xs">[EDA]</span>
+                            <span class="font-jet text-xs">[Feat. Eng.]</span>
+                            <span class="font-jet text-xs">[Supervised ML]</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/VenkateshHJoshi/Airline-Customer-Satisfaction" target="_blank"
+                                rel="noopener noreferrer" class="project-link font-jet text-xs">[SOURCE_CODE]</a>
+                        </div>
+                    </div>
+
+                    <!-- 4. Liver Disease Prediction System -->
+                    <div class="project-card interactive-card">
+                        <div class="project-status font-jet text-xs">CLINICAL: ACTIVE <div class="status-dot"></div>
+                        </div>
+                        <h4 class="font-outfit">Liver Disease Prediction</h4>
+                        <p class="font-inter text-sm mb-4">Medical classification pipeline utilizing advanced
+                            preprocessing, statistical analysis, and XGBoost validation workflows.</p>
+                        <div class="project-tags">
+                            <span class="font-jet text-xs">[Python]</span>
+                            <span class="font-jet text-xs">[XGBoost]</span>
+                            <span class="font-jet text-xs">[Stats]</span>
+                            <span class="font-jet text-xs">[Healthcare ML]</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/VenkateshHJoshi/liver-disease-prediction-system" target="_blank"
+                                rel="noopener noreferrer" class="project-link font-jet text-xs">[SOURCE_CODE]</a>
+                        </div>
+                    </div>
+
+                    <!-- 5. Superhero Battle Simulation -->
+                    <div class="project-card interactive-card">
+                        <div class="project-status font-jet text-xs">SIM.ENGINE: ON <div class="status-dot"></div>
+                        </div>
+                        <h4 class="font-outfit">Superhero Battle Simulation</h4>
+                        <p class="font-inter text-sm mb-4">Probabilistic statistical simulation engine applying Monte
+                            Carlo methods and rule-based modeling.</p>
+                        <div class="project-tags">
+                            <span class="font-jet text-xs">[Python]</span>
+                            <span class="font-jet text-xs">[NumPy]</span>
+                            <span class="font-jet text-xs">[Pandas]</span>
+                            <span class="font-jet text-xs">[Monte Carlo]</span>
+                            <span class="font-jet text-xs">[Statistics]</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/VenkateshHJoshi/superhero_battle_sim" target="_blank"
+                                rel="noopener noreferrer" class="project-link font-jet text-xs">[SOURCE_CODE]</a>
+                        </div>
+                    </div>
+
+                    <!-- 6. Cardiac Arrhythmia Detection -->
+                    <div class="project-card interactive-card">
+                        <div class="project-status font-jet text-xs">SENSOR: SYNC <div class="status-dot"></div>
+                        </div>
+                        <h4 class="font-outfit">Cardiac Arrhythmia Detection</h4>
+                        <p class="font-inter text-sm mb-4">Real-time health analytics system executing signal processing
+                            and classification via PyTorch.</p>
+                        <div class="project-tags">
+                            <span class="font-jet text-xs">[Python]</span>
+                            <span class="font-jet text-xs">[SciPy]</span>
+                            <span class="font-jet text-xs">[PyTorch]</span>
+                            <span class="font-jet text-xs">[Signal Proc.]</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/VenkateshHJoshi/Cardiac-Arrhythmia-Type-Detection-main"
+                                target="_blank" rel="noopener noreferrer"
+                                class="project-link font-jet text-xs">[SOURCE_CODE]</a>
+                        </div>
+                    </div>
+
+                    <!-- 7. Movie Recommendation System -->
+                    <div class="project-card interactive-card">
+                        <div class="project-status font-jet text-xs">ENGINE: V3 <div class="status-dot"></div>
+                        </div>
+                        <h4 class="font-outfit">Movie Recommendation System</h4>
+                        <p class="font-inter text-sm mb-4">Collaborative and content-based recommendation engine
+                            evaluating similarity metrics and matrix factorization.</p>
+                        <div class="project-tags">
+                            <span class="font-jet text-xs">[Python]</span>
+                            <span class="font-jet text-xs">[Pandas]</span>
+                            <span class="font-jet text-xs">[Matrix Fact.]</span>
+                            <span class="font-jet text-xs">[Rec. Systems]</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/VenkateshHJoshi/movie-recommend" target="_blank"
+                                rel="noopener noreferrer" class="project-link font-jet text-xs">[SOURCE_CODE]</a>
+                        </div>
+                    </div>
+
+                    <!-- 8. Resume Online Assessment -->
+                    <div class="project-card interactive-card">
+                        <div class="project-status font-jet text-xs">PLATFORM: LIVE <div class="status-dot"></div>
+                        </div>
+                        <h4 class="font-outfit">Resume Online Assessment</h4>
+                        <p class="font-inter text-sm mb-4">End-to-end evaluation platform utilizing data-driven
+                            assessment pipelines and backend rule-based scoring.</p>
+                        <div class="project-tags">
+                            <span class="font-jet text-xs">[Python]</span>
+                            <span class="font-jet text-xs">[Backend Logic]</span>
+                            <span class="font-jet text-xs">[Rule-Based Scoring]</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/VenkateshHJoshi/resume-online-assessment" target="_blank"
+                                rel="noopener noreferrer" class="project-link font-jet text-xs">[SOURCE_CODE]</a>
+                        </div>
+                    </div>
+
+                    <!-- 9. Spam Classifier -->
+                    <div class="project-card interactive-card">
+                        <div class="project-status font-jet text-xs">FILTER: ENFORCED <div class="status-dot"></div>
+                        </div>
+                        <h4 class="font-outfit">Spam Classifier</h4>
+                        <p class="font-inter text-sm mb-4">NLP text classification pipeline incorporating tokenization,
+                            vectorization, and supervised evaluation routines.</p>
+                        <div class="project-tags">
+                            <span class="font-jet text-xs">[Python]</span>
+                            <span class="font-jet text-xs">[NLP]</span>
+                            <span class="font-jet text-xs">[Tokenization]</span>
+                            <span class="font-jet text-xs">[TF-IDF]</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/VenkateshHJoshi/spam-classifier" target="_blank"
+                                rel="noopener noreferrer" class="project-link font-jet text-xs">[SOURCE_CODE]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Blogs Section: Archive layout -->
+        <section id="blogs" class="panel-section dense-info-panel">
+            <div class="golden-ratio-container">
+                <h3 class="font-syncopate section-identifier">// INSIGHT_ARCHIVE</h3>
+                <h2 class="font-outfit section-heading">KNOWLEDGE_DISTRIBUTION</h2>
+
+                <div class="blog-archive" id="blog-archive">
+                    <a href="https://medium.com/@venkateshjoshi369/how-to-build-an-agentic-ai-data-analyst-with-a-self-correcting-execution-engine-3ea33d16216a"
+                        target="_blank" rel="noopener noreferrer" class="blog-row flat-text interactive-row"
+                        data-image="assets/blog_images/blog_1.webp">
+                        <span class="font-jet text-muted text-sm">ART_01</span>
+                        <h4 class="font-outfit text-white">How to Build an Agentic AI Data Analyst with a
+                            Self-Correcting Execution Engine</h4>
+                    </a>
+                    <a href="https://www.linkedin.com/pulse/inside-langgraph-how-ai-agents-think-plan-act-graphs-venkatesh-joshi-0z5qe"
+                        target="_blank" rel="noopener noreferrer" class="blog-row flat-text interactive-row"
+                        data-image="assets/blog_images/blog_2.png">
+                        <span class="font-jet text-muted text-sm">ART_02</span>
+                        <h4 class="font-outfit text-white">Inside LangGraph: How AI Agents Think, Plan, and Act in
+                            Graphs</h4>
+                    </a>
+                    <a href="https://www.linkedin.com/pulse/capsule-networks-underrated-breakthrough-vision-models-joshi-qnote"
+                        target="_blank" rel="noopener noreferrer" class="blog-row flat-text interactive-row"
+                        data-image="assets/blog_images/blog_3.png">
+                        <span class="font-jet text-muted text-sm">ART_03</span>
+                        <h4 class="font-outfit text-white">Capsule Networks: The Underrated Breakthrough That Vision
+                            Models Still Haven’t Mastered</h4>
+                    </a>
+                    <a href="https://medium.com/@venkateshjoshi369/neuro-symbolic-ai-the-future-of-reasoning-in-artificial-intelligence-1f289bfacd25"
+                        target="_blank" rel="noopener noreferrer" class="blog-row flat-text interactive-row"
+                        data-image="assets/blog_images/blog_4.webp">
+                        <span class="font-jet text-muted text-sm">ART_04</span>
+                        <h4 class="font-outfit text-white">Neuro-Symbolic AI: The Future of Reasoning in Artificial
+                            Intelligence</h4>
+                    </a>
+                    <a href="https://medium.com/@venkateshjoshi369/how-diffusion-models-actually-work-10d77325676c"
+                        target="_blank" rel="noopener noreferrer" class="blog-row flat-text interactive-row"
+                        data-image="assets/blog_images/blog_5.webp">
+                        <span class="font-jet text-muted text-sm">ART_05</span>
+                        <h4 class="font-outfit text-white">How Diffusion Models Actually Work</h4>
+                    </a>
+                    <a href="https://medium.com/@venkateshjoshi369/gpt-2-to-gpt-4-the-fastest-leap-in-ai-history-dcaeff8a2be7"
+                        target="_blank" rel="noopener noreferrer" class="blog-row flat-text interactive-row"
+                        data-image="assets/blog_images/blog_6.webp">
+                        <span class="font-jet text-muted text-sm">ART_06</span>
+                        <h4 class="font-outfit text-white">GPT-2 to GPT-4: The Fastest Leap in AI History</h4>
+                    </a>
+                    <a href="https://medium.com/@venkateshjoshi369/unpacking-file-compression-ca41d1fc0010"
+                        target="_blank" rel="noopener noreferrer" class="blog-row flat-text interactive-row"
+                        data-image="assets/blog_images/blog_7.webp">
+                        <span class="font-jet text-muted text-sm">ART_07</span>
+                        <h4 class="font-outfit text-white">Unpacking File Compression</h4>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Contact Section: Calm resolution -->
+        <section id="contact" class="panel-section resolution-panel">
+            <div class="golden-ratio-container content-center">
+                <p class="font-jet text-muted slide-up-element">// TRANSMISSION_END</p>
+                <h2 class="font-outfit contact-title slide-up-element">INITIATE<br>HANDSHAKE</h2>
+
+                <div class="terminal-prompt slide-up-element font-jet text-sm text-center mx-auto"
+                    style="max-width: fit-content;">
+                    <span style="color: var(--sys-cyan);">root@vj-sys:~/network$</span> <span
+                        class="blinking-cursor">_</span>
+                </div>
+
+
+                <div class="contact-links mt-8 slide-up-element">
+                    <a href="mailto:venkateshjoshi369@gmail.com" class="contact-link font-jet terminal-button"
+                        data-text="Email_Endpoint">Email_Endpoint</a>
+                    <a href="https://www.linkedin.com/in/venkatesh-joshi-402526312/" target="_blank"
+                        rel="noopener noreferrer" class="contact-link font-jet terminal-button"
+                        data-text="LinkedIn_Node">LinkedIn_Node</a>
+                    <a href="https://github.com/VenkateshHJoshi" target="_blank" rel="noopener noreferrer"
+                        class="contact-link font-jet terminal-button" data-text="GitHub_Registry">GitHub_Registry</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Interactive Cursor Glow (Positive Z-Depth) -->
+    <div id="cursor-glow" class="cursor-glow interactive-layer"></div>
+
+    <!-- Custom System Mouse Pointers -->
+    <div id="cursor-main" class="cursor-main font-jet">&gt;_</div>
+    <div id="cursor-trail" class="cursor-trail font-jet">&gt;_</div>
+
+    <!-- Blog Hover Image Follower -->
+    <div id="blog-hover-preview" class="blog-hover-preview">
+        <div class="blog-hover-overlay"></div>
+        <div class="blog-hover-arrow font-jet">-&gt;</div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
